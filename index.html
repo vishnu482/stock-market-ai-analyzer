@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Trading Chart Analyzer</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>AI Trading Chart Analyzer</h1>
+
+<div class="card">
+
+<form action="/predict" method="POST" enctype="multipart/form-data">
+
+<input type="file" name="image" required>
+
+<button type="submit">Analyze Chart</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+Trading Signal: <span>{{prediction}}</span>
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="chart-container">
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+
+<!-- FOOTER AT BOTTOM -->
+
+<footer>
+
+<div class="footer-container">
+
+<h3>Trader Precautions</h3>
+
+<ul>
+<li>Always analyze multiple indicators before making trading decisions.</li>
+<li>Never invest more than you can afford to lose.</li>
+<li>Market trends can change quickly, so verify signals carefully.</li>
+<li>Use this AI tool as guidance, not as the only decision factor.</li>
+</ul>
+
+<p class="visit-msg">
+Stay updated with market trends and AI signals. Visit our website regularly for smarter trading insights.
+</p>
+
+</div>
+
+</footer>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
